@@ -140,3 +140,20 @@ Have you encountered this problem? If so, do you know what is wrong and how to f
 
 Thank you in advance,
 Grace
+
+Edit: 
+
+Hello lpqdao, 
+First, good to know my code is helping someone. Please delete this wiki page and create an issue topic, it's more practical for chatting. Well, this kind of error happens when the program cannot find the images. The code can read the following filenames:
+
+nyudepth_train.txt
+training/kitchen/00819_colors.png	training/kitchen/00819_depth.png
+training/dining_room/01414_colors.png	training/dining_room/01414_depth.png
+...
+
+But they aren't the complete path for loading them. You need to change the variable 'dataset_root' in the dataloader.py:
+
+if args.machine == 'nicolas':
+  dataset_root = **"/media/nicolas/nicolas_seagate/datasets/"**
+elif args.machine == 'olorin':
+  dataset_root = **"/media/olorin/Documentos/datasets/"**
